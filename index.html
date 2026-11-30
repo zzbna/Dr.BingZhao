@@ -82,13 +82,10 @@ heterostructures and novel phenomena at the interfaces</p></div></div></section>
       <a href="https://www.linkedin.com/in/bing-zhao-3b8670189/">LinkedIn</a>
     </div>
 
-    <!-- Visitor counter -->
-    <div class="visitor-counter">
-      <span class="visitor-icon">◎</span>
-      <span id="visitor-count">Loading...</span> visits
-    </div>
-  </div>
-</section>
+<div class="visitor-counter">
+  <span class="visitor-icon">◎</span>
+  <span id="visitor-count">Loading...</span> visits
+</div>
 
 <style>
   .visitor-counter {
@@ -107,41 +104,27 @@ heterostructures and novel phenomena at the interfaces</p></div></div></section>
 </style>
 
 <script>
-  <script>
-document.addEventListener('DOMContentLoaded', function () {
-  const counter = document.getElementById('visitor-count');
+  (function () {
+    const counter = document.getElementById('visitor-count');
 
-  if (!counter) return;
-
-  fetch('https://zzbna.goatcounter.com/counter/TOTAL.json')
-    .then(response => {
-      if (!response.ok) {
-        throw new Error('HTTP ' + response.status);
-      }
-      return response.json();
-    })
-    .then(data => {
-      counter.textContent = Number(data.count).toLocaleString();
-    })
-    .catch(error => {
-      console.error('GoatCounter error:', error);
-      counter.textContent = 'Unavailable';
-    });
-});
+    fetch('https://zzbna.goatcounter.com/counter/TOTAL.json')
+      .then(function (response) {
+        if (!response.ok) throw new Error('Counter unavailable');
+        return response.json();
+      })
+      .then(function (data) {
+        counter.textContent = Number(data.count).toLocaleString();
+      })
+      .catch(function (error) {
+        console.error('GoatCounter error:', error);
+        counter.textContent = '—';
+      });
+  })();
 </script>
-    .then(response => {
-      if (!response.ok) throw new Error('Counter unavailable');
-      return response.json();
-    })
-    .then(data => {
-      document.getElementById('visitor-count').textContent =
-        Number(data.count).toLocaleString();
-    })
-    .catch(() => {
-      document.getElementById('visitor-count').textContent = '—';
-    });
-</script>
-        </main>
+ 
+  </div>
+</section>
+</main>
 
 <footer>
   <div class="container foot">
