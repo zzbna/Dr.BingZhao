@@ -107,7 +107,28 @@ heterostructures and novel phenomena at the interfaces</p></div></div></section>
 </style>
 
 <script>
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+  const counter = document.getElementById('visitor-count');
+
+  if (!counter) return;
+
   fetch('https://zzbna.goatcounter.com/counter/TOTAL.json')
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('HTTP ' + response.status);
+      }
+      return response.json();
+    })
+    .then(data => {
+      counter.textContent = Number(data.count).toLocaleString();
+    })
+    .catch(error => {
+      console.error('GoatCounter error:', error);
+      counter.textContent = 'Unavailable';
+    });
+});
+</script>
     .then(response => {
       if (!response.ok) throw new Error('Counter unavailable');
       return response.json();
